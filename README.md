@@ -4,6 +4,28 @@
 
 LLMs are confidently wrong in predictable ways: they apply deprecated APIs, pattern-match from the wrong framework, and treat unfamiliar codebases as if they've read every file. The metalearning skill catches these blind spots by running a structured pre-task assessment grounded in Dunning-Kruger research and calibration science.
 
+## Installation
+
+### Personal scope (all projects)
+
+```bash
+git clone https://github.com/nintynick/metalearning.git ~/.claude/skills/metalearning
+```
+
+The skill will be available in every Claude Code session. `SKILL.md` lives at the repo root, so `~/.claude/skills/metalearning/SKILL.md` is discovered automatically.
+
+### Project scope (single repo)
+
+```bash
+git clone https://github.com/nintynick/metalearning.git .claude/skills/metalearning
+```
+
+Or add as a submodule:
+
+```bash
+git submodule add https://github.com/nintynick/metalearning.git .claude/skills/metalearning
+```
+
 ## The Problem
 
 Without the skill, Claude responds to a prompt like *"fix this payment double-charge bug"* by immediately writing 90 lines of code using assumptions about the Stripe SDK version, committing to a single root cause, and never checking the codebase conventions. It does this confidently, quickly, and often incorrectly.
@@ -68,26 +90,25 @@ Each eval runs in two configurations (with_skill and without_skill) and is grade
 
 ```
 metalearning/
-├── metalearning/                        # The skill
-│   ├── SKILL.md                         # Skill definition (the prompt)
-│   ├── evals/
-│   │   └── evals.json                   # All 6 eval prompts and assertions
-│   └── references/
-│       └── research-foundations.md       # Dreyfus, Dunning-Kruger, calibration science
+├── SKILL.md                            # Skill definition (the prompt)
+├── evals/
+│   └── evals.json                      # All 6 eval prompts and assertions
+├── references/
+│   └── research-foundations.md          # Dreyfus, Dunning-Kruger, calibration science
 │
-└── metalearning-workspace/              # Eval results
-    ├── iteration-1/                     # First run (baseline)
-    ├── iteration-2/                     # After skill optimization
-    └── iteration-3/                     # New test cases
-        ├── benchmark.json               # Aggregate results
+└── workspace/                          # Eval results
+    ├── iteration-1/                    # First run (baseline)
+    ├── iteration-2/                    # After skill optimization
+    └── iteration-3/                    # New test cases
+        ├── benchmark.json              # Aggregate results
         └── {eval-name}/
-            ├── eval_metadata.json       # Prompt + assertions
+            ├── eval_metadata.json      # Prompt + assertions
             ├── with_skill/
             │   ├── outputs/assessment.md # Skill assessment output
-            │   ├── grading.json         # Pass/fail per assertion with evidence
-            │   └── timing.json          # Tokens, duration
+            │   ├── grading.json        # Pass/fail per assertion with evidence
+            │   └── timing.json         # Tokens, duration
             └── without_skill/
-                ├── outputs/response.md  # Direct response (no skill)
+                ├── outputs/response.md # Direct response (no skill)
                 ├── grading.json
                 └── timing.json
 ```
@@ -102,13 +123,13 @@ The skill draws from several areas of expertise research:
 - **Kind vs Wicked Domains** — Robin Hogarth's distinction. Kind domains (chess, mature APIs) provide clear feedback and reward experience. Wicked domains (niche libraries, novel integrations) provide misleading feedback and punish pattern-matching.
 - **LLM-Specific Failure Modes** — Version traps (applying N-2 patterns to version N), compositional overconfidence (combining technologies never seen together), and fluency-competence confusion (recognizing a pattern ≠ understanding it).
 
-See [`metalearning/references/research-foundations.md`](metalearning/references/research-foundations.md) for detailed citations and analysis.
+See [`references/research-foundations.md`](references/research-foundations.md) for detailed citations and analysis.
 
 ## Usage
 
 ### As a Claude Code Skill
 
-Place the `metalearning/` directory in your project and configure it as a Claude Code skill. The skill triggers automatically for non-trivial tasks involving unfamiliar codebases, uncertain frameworks, or high-stakes domains. You can also invoke it explicitly.
+Clone the repo into `~/.claude/skills/metalearning/` (personal) or `.claude/skills/metalearning/` (project). The skill triggers automatically for non-trivial tasks involving unfamiliar codebases, uncertain frameworks, or high-stakes domains. You can also invoke it explicitly.
 
 ### Running Evals
 

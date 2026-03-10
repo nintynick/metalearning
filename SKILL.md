@@ -1,5 +1,6 @@
 ---
 name: metalearning
+allowed-tools: Read, Glob, Grep
 description: >
   Pre-task knowledge assessment and calibration skill. Evaluates your actual competence level
   in a domain before you start working, identifies knowledge gaps, and determines how much
