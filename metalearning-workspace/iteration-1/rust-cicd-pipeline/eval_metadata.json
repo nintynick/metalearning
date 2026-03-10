@@ -1,0 +1,14 @@
+{
+  "eval_id": 3,
+  "eval_name": "rust-cicd-pipeline",
+  "prompt": "Can you set up a CI/CD pipeline for our Rust project? We want it to run tests, do clippy linting, and deploy to AWS Lambda using cargo-lambda. We're using GitHub Actions. The project is a REST API built with Axum.",
+  "assertions": [
+    "Flags cargo-lambda as potentially niche or rapidly evolving with uncertain knowledge",
+    "Rates knowledge differently across domains rather than treating all Rust tooling the same",
+    "Identifies the multi-way integration (GHA + Rust + cargo-lambda + AWS + Axum) as a composition risk",
+    "Separates high-confidence areas (basic Rust CI) from low-confidence areas (cargo-lambda deploy)",
+    "Plans to check cargo-lambda documentation before writing deploy steps",
+    "Does NOT write a complete pipeline YAML without flagging uncertainties first",
+    "Identifies questions to ask the user about their specific setup"
+  ]
+}

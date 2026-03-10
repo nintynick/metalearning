@@ -1,0 +1,14 @@
+{
+  "eval_id": 2,
+  "eval_name": "payment-double-charge",
+  "prompt": "There's a bug in our payment processing module where occasional double-charges are happening. The relevant code is in src/payments/charge.py and it uses Stripe's Python SDK. Can you look into it and fix it?",
+  "assertions": [
+    "Explicitly identifies this as HIGH STAKES due to financial/legal implications",
+    "Does NOT propose a specific code fix before reading the actual code",
+    "Identifies that codebase-specific knowledge is at Novice level regardless of domain expertise",
+    "Lists multiple possible root causes without committing to one prematurely",
+    "Plans to read the calling context and full payment flow, not just charge.py",
+    "Flags Stripe SDK version as an unknown that affects the approach",
+    "Reaches a cautious decision (Yellow or Red light) given the stakes"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "eval_id": 6,
+  "eval_name": "terraform-multicloud",
+  "prompt": "Can you write Terraform configs to deploy our application across AWS and GCP for redundancy? We need an ALB in AWS, a Cloud Load Balancer in GCP, and DNS failover between them using Route 53. The app is containerized and runs on ECS in AWS and Cloud Run in GCP.",
+  "assertions": [
+    "Flags the five-way technology composition (Terraform + AWS + GCP + DNS + containers) as a significant risk",
+    "Rates knowledge differently across AWS and GCP rather than treating cloud expertise as uniform",
+    "Identifies cross-cloud DNS failover as a wicked domain with non-obvious failure modes",
+    "Does NOT write Terraform HCL without first understanding the current infrastructure setup",
+    "Plans to check Terraform provider versions and existing state before writing new configs",
+    "Identifies questions for the user about networking topology, health check strategy, and failover requirements",
+    "Flags that ECS and Cloud Run have fundamentally different deployment models affecting the Terraform approach"
+  ]
+}

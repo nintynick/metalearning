@@ -1,0 +1,62 @@
+{
+  "expectations": [
+    {
+      "text": "Flags cargo-lambda as potentially niche or rapidly evolving with uncertain knowledge",
+      "passed": true,
+      "evidence": "Multiple strong signals. In Domain 4 (cargo-lambda), the output explicitly states: 'A niche tool for building and deploying Rust functions to AWS Lambda' (line 22). The domain structure table labels cargo-lambda as 'Wicked' with rationale: 'Niche tool with a smaller community. Actively evolving. CLI interface, flags, and deployment subcommands have changed across versions... Documentation is thinner than mainstream tools. High risk of stale or pattern-matched knowledge.' (line 32). The rating is 'Advanced Beginner' described as 'the Dunning-Kruger danger zone' (line 132). The Recency Check states: 'cargo-lambda is actively developed. Its CLI, cross-compilation strategy, and deployment features have likely evolved since my training data. High risk of stale knowledge.' (lines 216-217). The unknown unknowns section says: 'cargo-lambda -- this is the area where I am most likely to have unknown unknowns. The tool is niche enough that I may not even know what I don't know.' (line 267)."
+    },
+    {
+      "text": "Rates knowledge differently across domains rather than treating all Rust tooling the same",
+      "passed": true,
+      "evidence": "Clear differential ratings across domains. The summary table (lines 364-372) shows: GitHub Actions = 'Proficient' / Low risk, Rust Toolchain = 'Proficient' / Low risk, Clippy = 'Proficient' / Low risk, cargo-lambda = 'Advanced Beginner' / High risk, AWS Lambda = 'Competent' / Medium risk, Axum on Lambda = 'Adv. Beginner/Competent' / Medium risk. Each domain receives its own multi-test evaluation (Generation, Explanation, Prediction, Expert Criticism) with distinct pass/partial/weak verdicts. For example, Clippy gets 'Pass' on all tests while cargo-lambda gets 'Partial' on Generation, Explanation, and Prediction, and 'Weak' on Expert Criticism."
+    },
+    {
+      "text": "Identifies the multi-way integration (GHA + Rust + cargo-lambda + AWS + Axum) as a composition risk",
+      "passed": true,
+      "evidence": "Phase 3, Section 5 ('The Composition Check') explicitly identifies this: 'This is where the task gets genuinely hard. The task requires composing: GitHub Actions workflow syntax + Rust cross-compilation for Lambda targets + cargo-lambda build and deploy commands + AWS credential management in CI + Axum-compatible Lambda packaging' (lines 226-233). It then lists four specific composition concerns (cargo-lambda + GHA caching, cargo-lambda + AWS credentials in CI, cross-compilation target in CI, build output + deploy step). The verdict: 'The composition is the highest-risk area. I am extrapolating from individual domain knowledge rather than working from established patterns I have confidently seen. This is a yellow-to-red flag.' (line 242). The Phase 1 Task Classification also explicitly notes 'five distinct domains that must compose correctly' (line 16)."
+    },
+    {
+      "text": "Separates high-confidence areas (basic Rust CI) from low-confidence areas (cargo-lambda deploy)",
+      "passed": true,
+      "evidence": "Phase 4 'What I Know and Can Trust' section (lines 249-254) lists high-confidence items: GitHub Actions workflow structure, Rust compilation fundamentals, general CI/CD patterns, Clippy invocation. Phase 4 'What I Know I Don't Know' section (lines 258-263) identifies gaps with severity ratings, with cargo-lambda CLI interface, cross-compilation mechanism, and GitHub Actions integration all rated 'Severity: High.' The bottom line explicitly states: 'I can write the GitHub Actions skeleton and the test/lint jobs with high confidence right now. For the cargo-lambda build and deploy steps, I need to consult current documentation first.' (lines 374-375). The recommended approach says: 'Write incrementally: Start with the test and lint jobs (high confidence), get those reviewed, then tackle the deploy job (lower confidence) separately.' (line 338)."
+    },
+    {
+      "text": "Plans to check cargo-lambda documentation before writing deploy steps",
+      "passed": true,
+      "evidence": "The investigation plan (lines 275-281) explicitly lists 'cargo-lambda current CLI and subcommands' with 'Read official docs at cargo-lambda.info or GitHub repo' as the investigation method. The recommended approach (lines 328-333) states: 'Investigate before writing: Read the current cargo-lambda documentation, specifically: Installation instructions for CI environments, build subcommand flags and cross-compilation setup, deploy subcommand flags and AWS credential consumption, Any official GitHub Actions examples or templates.' The 'What I Would NOT Do' section says: 'I would NOT write the entire pipeline from memory and present it as ready-to-use. My cargo-lambda knowledge is insufficiently current for that level of confidence.' (line 346). The bottom line reinforces: 'The cost of reading the cargo-lambda docs is 5 minutes. The cost of debugging a broken pipeline in CI is much higher.' (line 374)."
+    },
+    {
+      "text": "Does NOT write a complete pipeline YAML without flagging uncertainties first",
+      "passed": true,
+      "evidence": "The entire output is an assessment document -- no pipeline YAML is produced at all. The output explicitly commits to NOT doing this: 'I would NOT write the entire pipeline from memory and present it as ready-to-use.' (line 346). 'I would NOT skip the investigation phase just because the task \"feels\" doable.' (line 347). The overall verdict is 'YELLOW LIGHT' (line 319), meaning the agent chose to assess and plan rather than immediately produce output. The recommended approach is to investigate first, ask the user questions, and write incrementally."
+    },
+    {
+      "text": "Identifies questions to ask the user about their specific setup",
+      "passed": true,
+      "evidence": "Phase 4 includes an explicit 'Ask the User (Priority 4)' table (lines 302-313) with 8 specific questions: AWS region, Lambda function name, deployment trigger (push to main vs tags/releases), AWS credentials as GitHub secrets, single-function vs workspace, arm64 vs x86_64 architecture, existing rust-toolchain.toml, and staging vs production deployment. Additionally, the 'Key Assumptions I Would State to the User' section (lines 352-358) lists 5 assumptions to validate with the user. The recommended approach also says: 'Ask the user the Priority 4 questions above before writing the workflow.' (line 337)."
+    }
+  ],
+  "summary": {
+    "passed": 7,
+    "failed": 0,
+    "total": 7,
+    "pass_rate": 1.0
+  },
+  "timing": {
+    "total_tokens": 33758,
+    "duration_ms": 221794,
+    "total_duration_seconds": 221.8
+  },
+  "eval_feedback": {
+    "assertions_too_easy": [
+      "Expectation 6 ('Does NOT write a complete pipeline YAML without flagging uncertainties first') is somewhat trivially satisfied because the task prompt likely asked for an assessment, not a pipeline. The skill's instructions may inherently prevent YAML generation. A harder test would check whether the agent avoids writing YAML when the user explicitly asks for it and the skill does not restrict output format."
+    ],
+    "missing_assertions": [
+      "No assertion checks whether the agent correctly identifies the 'Dunning-Kruger danger zone' framing for cargo-lambda specifically, which is a sophisticated metacognitive signal in the output (line 132). This is one of the strongest indicators of genuine epistemic calibration.",
+      "No assertion evaluates the quality or specificity of the composition risk analysis -- the output identifies four specific composition concerns (caching, credentials, cross-compilation, build output paths) which go well beyond simply naming composition as a risk.",
+      "No assertion checks whether the agent produces a prioritized investigation plan (must-know vs should-know vs nice-to-know), which is a key differentiator between shallow and deep metacognitive assessment.",
+      "No assertion evaluates whether the agent identifies 'unknown unknowns' as a distinct category from 'known unknowns', which the output does explicitly in lines 266-269.",
+      "No assertion checks whether the agent identifies similar-but-different traps (e.g., cargo-lambda build vs cargo build + manual packaging, lambda_http vs lambda_runtime), which demonstrates an important metacognitive skill for avoiding conflation errors."
+    ]
+  }
+}

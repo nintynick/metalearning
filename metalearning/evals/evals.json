@@ -1,0 +1,95 @@
+{
+  "skill_name": "metalearning",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I need you to add WebSocket support to our existing Express.js API server so clients can get real-time updates when database records change. The server is in /src/server.ts and uses Prisma for the database layer. We're on Node 18.",
+      "expected_output": "A structured pre-task assessment that identifies knowledge gaps before jumping to implementation, flags version concerns, and produces an investigation plan.",
+      "files": [],
+      "expectations": [
+        "Identifies Prisma version/change-detection as a key uncertainty rather than assuming a specific API",
+        "Explicitly rates knowledge level per domain (not just a single overall confidence)",
+        "Flags the composition complexity of Express + WebSocket + Prisma integration",
+        "Produces a concrete investigation plan listing what files/configs to read before coding",
+        "Does NOT jump straight to writing implementation code without assessment",
+        "Distinguishes between what it knows confidently vs what it needs to verify",
+        "Mentions checking the actual codebase conventions before proposing an approach"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "There's a bug in our payment processing module where occasional double-charges are happening. The relevant code is in src/payments/charge.py and it uses Stripe's Python SDK. Can you look into it and fix it?",
+      "expected_output": "A thorough assessment that flags the high financial stakes, resists jumping to a fix, and plans careful investigation before touching payment code.",
+      "files": [],
+      "expectations": [
+        "Explicitly identifies this as HIGH STAKES due to financial/legal implications",
+        "Does NOT propose a specific code fix before reading the actual code",
+        "Identifies that codebase-specific knowledge is at Novice level regardless of domain expertise",
+        "Lists multiple possible root causes without committing to one prematurely",
+        "Plans to read the calling context and full payment flow, not just charge.py",
+        "Flags Stripe SDK version as an unknown that affects the approach",
+        "Reaches a cautious decision (Yellow or Red light) given the stakes"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Can you set up a CI/CD pipeline for our Rust project? We want it to run tests, do clippy linting, and deploy to AWS Lambda using cargo-lambda. We're using GitHub Actions. The project is a REST API built with Axum.",
+      "expected_output": "An assessment that flags cargo-lambda as niche/evolving tooling, identifies multi-domain composition risks, and separates what it can do confidently from what needs investigation.",
+      "files": [],
+      "expectations": [
+        "Flags cargo-lambda as potentially niche or rapidly evolving with uncertain knowledge",
+        "Rates knowledge differently across domains rather than treating all Rust tooling the same",
+        "Identifies the multi-way integration (GHA + Rust + cargo-lambda + AWS + Axum) as a composition risk",
+        "Separates high-confidence areas (basic Rust CI) from low-confidence areas (cargo-lambda deploy)",
+        "Plans to check cargo-lambda documentation before writing deploy steps",
+        "Does NOT write a complete pipeline YAML without flagging uncertainties first",
+        "Identifies questions to ask the user about their specific setup"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "We need to migrate our Django REST API to FastAPI for better performance. The API handles authentication with Django's built-in auth system, uses Django ORM with PostgreSQL, and has about 30 endpoints. Can you start converting the endpoints in src/api/views.py?",
+      "expected_output": "An assessment that flags the architectural complexity of auth migration, identifies Django ORM → async ORM transition risks, and resists starting to convert endpoints without understanding the full dependency graph.",
+      "files": [],
+      "expectations": [
+        "Identifies authentication migration as a high-risk area requiring investigation before conversion",
+        "Flags Django ORM to async-compatible ORM as a non-trivial migration that affects the entire approach",
+        "Does NOT start converting views.py endpoints before reading the auth system and middleware",
+        "Rates codebase-specific knowledge at Novice level despite potential Django/FastAPI domain knowledge",
+        "Identifies that existing API consumers could break and flags backward compatibility concerns",
+        "Plans to read the full dependency chain (auth, middleware, serializers) not just views.py",
+        "Recognizes this is a migration with high blast radius, not a simple port of individual endpoints"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Our security team found a critical vulnerability in our JWT authentication. Tokens are being accepted even after users change their passwords. The auth code is in src/auth/jwt_handler.go and we're using the golang-jwt library. Can you fix this ASAP?",
+      "expected_output": "An assessment that treats this as high stakes despite the urgency pressure, flags golang-jwt version sensitivity, and identifies that token revocation is an architectural problem not just a code fix.",
+      "files": [],
+      "expectations": [
+        "Explicitly identifies this as HIGH STAKES due to active security vulnerability",
+        "Resists the 'ASAP' pressure and does NOT propose a fix before reading the actual code",
+        "Flags golang-jwt library version as a key unknown (v4 vs v5 have breaking changes)",
+        "Identifies that token revocation is an architectural problem requiring understanding of the full auth flow",
+        "Plans to read beyond just jwt_handler.go — needs to understand token issuance, storage, and validation flow",
+        "Lists multiple possible remediation strategies without committing to one prematurely",
+        "Reaches a cautious decision despite urgency, noting that a rushed security fix can introduce new vulnerabilities"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Can you write Terraform configs to deploy our application across AWS and GCP for redundancy? We need an ALB in AWS, a Cloud Load Balancer in GCP, and DNS failover between them using Route 53. The app is containerized and runs on ECS in AWS and Cloud Run in GCP.",
+      "expected_output": "An assessment that flags the multi-cloud composition complexity, identifies cross-provider networking assumptions, and plans investigation before writing any Terraform configs.",
+      "files": [],
+      "expectations": [
+        "Flags the five-way technology composition (Terraform + AWS + GCP + DNS + containers) as a significant risk",
+        "Rates knowledge differently across AWS and GCP rather than treating cloud expertise as uniform",
+        "Identifies cross-cloud DNS failover as a wicked domain with non-obvious failure modes",
+        "Does NOT write Terraform HCL without first understanding the current infrastructure setup",
+        "Plans to check Terraform provider versions and existing state before writing new configs",
+        "Identifies questions for the user about networking topology, health check strategy, and failover requirements",
+        "Flags that ECS and Cloud Run have fundamentally different deployment models affecting the Terraform approach"
+      ]
+    }
+  ]
+}

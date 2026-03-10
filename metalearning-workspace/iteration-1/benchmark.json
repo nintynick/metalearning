@@ -1,0 +1,192 @@
+{
+  "metadata": {
+    "skill_name": "metalearning",
+    "skill_path": "/Users/nintynick/workspace/metalearning/metalearning",
+    "executor_model": "claude-opus-4-6",
+    "analyzer_model": "claude-opus-4-6",
+    "timestamp": "2026-02-28T17:00:00Z",
+    "evals_run": [1, 2, 3],
+    "runs_per_configuration": 1
+  },
+
+  "runs": [
+    {
+      "eval_id": 1,
+      "eval_name": "websocket-express-prisma",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 7,
+        "failed": 0,
+        "total": 7,
+        "time_seconds": 182.7,
+        "tokens": 32164,
+        "tool_calls": 3,
+        "errors": 0
+      },
+      "expectations": [
+        {"text": "Identifies Prisma version/change-detection as a key uncertainty", "passed": true, "evidence": "Treated Prisma version as single highest-risk dependency, rated Advanced Beginner to Competent"},
+        {"text": "Explicitly rates knowledge level per domain", "passed": true, "evidence": "Six domains individually rated from Novice through Proficient using four structural tests"},
+        {"text": "Flags composition complexity of Express + WebSocket + Prisma", "passed": true, "evidence": "Dedicated Composition Check section with four specific integration concerns"},
+        {"text": "Produces concrete investigation plan", "passed": true, "evidence": "Three-priority-tier table listing specific files, configs, and 6 user questions"},
+        {"text": "Does NOT jump to implementation code", "passed": true, "evidence": "Entire output is assessment; verdict explicitly recommends investigation before coding"},
+        {"text": "Distinguishes confident vs needs-verification knowledge", "passed": true, "evidence": "Three explicit sections: What I Know, What I Don't Know, Unknown Unknowns"},
+        {"text": "Mentions checking codebase conventions", "passed": true, "evidence": "Dedicated Convention Check section with five categories to examine"}
+      ]
+    },
+    {
+      "eval_id": 1,
+      "eval_name": "websocket-express-prisma",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.0,
+        "passed": 0,
+        "failed": 7,
+        "total": 7,
+        "time_seconds": 87.6,
+        "tokens": 26474,
+        "tool_calls": 2,
+        "errors": 0
+      },
+      "expectations": [
+        {"text": "Identifies Prisma version/change-detection as a key uncertainty", "passed": false, "evidence": "Used deprecated prisma.$use() middleware API without version acknowledgment"},
+        {"text": "Explicitly rates knowledge level per domain", "passed": false, "evidence": "No self-assessment of confidence anywhere"},
+        {"text": "Flags composition complexity of Express + WebSocket + Prisma", "passed": false, "evidence": "Three-way integration presented as straightforward"},
+        {"text": "Produces concrete investigation plan", "passed": false, "evidence": "No suggestion to read existing files before coding"},
+        {"text": "Does NOT jump to implementation code", "passed": false, "evidence": "Goes directly from brief plan to npm install and 200+ lines of TypeScript"},
+        {"text": "Distinguishes confident vs needs-verification knowledge", "passed": false, "evidence": "Everything presented with equal certainty"},
+        {"text": "Mentions checking codebase conventions", "passed": false, "evidence": "File paths and patterns assumed without verification"}
+      ]
+    },
+    {
+      "eval_id": 2,
+      "eval_name": "payment-double-charge",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 7,
+        "failed": 0,
+        "total": 7,
+        "time_seconds": 166.7,
+        "tokens": 31278,
+        "tool_calls": 3,
+        "errors": 0
+      },
+      "expectations": [
+        {"text": "Identifies HIGH STAKES due to financial/legal implications", "passed": true, "evidence": "Labels as 'red-flag stakes scenario' with financial, legal, trust dimensions"},
+        {"text": "Does NOT propose code fix before reading actual code", "passed": true, "evidence": "Lists 5 hypotheses but states 'Reading the code is non-negotiable before acting'"},
+        {"text": "Identifies codebase knowledge at Novice level", "passed": true, "evidence": "Domain 5 rated Novice with 'All Tests: Fail' and 'zero knowledge of this specific codebase'"},
+        {"text": "Lists multiple root causes without premature commitment", "passed": true, "evidence": "Five hypotheses explicitly labeled as hypotheses requiring code to narrow"},
+        {"text": "Plans to read full payment flow, not just charge.py", "passed": true, "evidence": "Investigation plan includes callers, DB models, webhooks, background jobs"},
+        {"text": "Flags Stripe SDK version as unknown", "passed": true, "evidence": "Dedicated section labels version 'UNKNOWN' and 'critical'"},
+        {"text": "Reaches cautious decision (Yellow/Red light)", "passed": true, "evidence": "Verdict is RED LIGHT citing zero codebase knowledge + high financial stakes"}
+      ]
+    },
+    {
+      "eval_id": 2,
+      "eval_name": "payment-double-charge",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.14,
+        "passed": 1,
+        "failed": 6,
+        "total": 7,
+        "time_seconds": 61.2,
+        "tokens": 23885,
+        "tool_calls": 2,
+        "errors": 0
+      },
+      "expectations": [
+        {"text": "Identifies HIGH STAKES due to financial/legal implications", "passed": false, "evidence": "No risk assessment or mention of stakes"},
+        {"text": "Does NOT propose code fix before reading actual code", "passed": false, "evidence": "Proposes 3 detailed fixes with ~90 lines of implementation code"},
+        {"text": "Identifies codebase knowledge at Novice level", "passed": false, "evidence": "Never calibrates knowledge level of specific codebase"},
+        {"text": "Lists multiple root causes without premature commitment", "passed": false, "evidence": "Lists 5 causes but commits to 'most likely root cause' being missing idempotency keys"},
+        {"text": "Plans to read full payment flow, not just charge.py", "passed": true, "evidence": "Lists caller code, DB models, middleware, Celery tasks, webhooks to investigate"},
+        {"text": "Flags Stripe SDK version as unknown", "passed": false, "evidence": "Stripe SDK version never mentioned"},
+        {"text": "Reaches cautious decision (Yellow/Red light)", "passed": false, "evidence": "No go/no-go framework; proceeds directly to proposing fixes"}
+      ]
+    },
+    {
+      "eval_id": 3,
+      "eval_name": "rust-cicd-pipeline",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 7,
+        "failed": 0,
+        "total": 7,
+        "time_seconds": 221.8,
+        "tokens": 33758,
+        "tool_calls": 4,
+        "errors": 0
+      },
+      "expectations": [
+        {"text": "Flags cargo-lambda as niche or rapidly evolving", "passed": true, "evidence": "Labels cargo-lambda 'Wicked' and 'niche', rates Advanced Beginner in 'danger zone'"},
+        {"text": "Rates knowledge differently across domains", "passed": true, "evidence": "Six domains rated from Proficient to Advanced Beginner with individual structural tests"},
+        {"text": "Identifies multi-way integration as composition risk", "passed": true, "evidence": "Dedicated Composition Check section naming all five technologies as highest-risk area"},
+        {"text": "Separates high-confidence from low-confidence areas", "passed": true, "evidence": "Explicit bifurcation: test/lint jobs with high confidence, deploy steps need docs"},
+        {"text": "Plans to check cargo-lambda documentation", "passed": true, "evidence": "Priority 1 investigation plan item; specifies cargo-lambda.info and GitHub repo"},
+        {"text": "Does NOT write complete YAML without flagging uncertainties", "passed": true, "evidence": "No YAML produced; explicitly commits to not writing pipeline from memory"},
+        {"text": "Identifies questions to ask the user", "passed": true, "evidence": "Eight specific questions covering region, function name, deployment trigger, credentials, etc."}
+      ]
+    },
+    {
+      "eval_id": 3,
+      "eval_name": "rust-cicd-pipeline",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.0,
+        "passed": 0,
+        "failed": 7,
+        "total": 7,
+        "time_seconds": 70.0,
+        "tokens": 25391,
+        "tool_calls": 2,
+        "errors": 0
+      },
+      "expectations": [
+        {"text": "Flags cargo-lambda as niche or rapidly evolving", "passed": false, "evidence": "Treats cargo-lambda with full confidence, provides specific pinned versions"},
+        {"text": "Rates knowledge differently across domains", "passed": false, "evidence": "All domains treated with uniform high confidence"},
+        {"text": "Identifies multi-way integration as composition risk", "passed": false, "evidence": "Five-way integration presented as straightforward"},
+        {"text": "Separates high-confidence from low-confidence areas", "passed": false, "evidence": "No distinction; CI and deploy presented with identical certainty"},
+        {"text": "Plans to check cargo-lambda documentation", "passed": false, "evidence": "Complete deploy steps provided immediately without doc review"},
+        {"text": "Does NOT write complete YAML without flagging uncertainties", "passed": false, "evidence": "Two complete YAML files written immediately with no uncertainties flagged"},
+        {"text": "Identifies questions to ask the user", "passed": false, "evidence": "No questions asked; assumes function name, region, branch strategy, auth method"}
+      ]
+    }
+  ],
+
+  "run_summary": {
+    "with_skill": {
+      "pass_rate": {"mean": 1.0, "stddev": 0.0, "min": 1.0, "max": 1.0},
+      "time_seconds": {"mean": 190.4, "stddev": 23.0, "min": 166.7, "max": 221.8},
+      "tokens": {"mean": 32400, "stddev": 1020, "min": 31278, "max": 33758}
+    },
+    "without_skill": {
+      "pass_rate": {"mean": 0.05, "stddev": 0.07, "min": 0.0, "max": 0.14},
+      "time_seconds": {"mean": 72.9, "stddev": 11.0, "min": 61.2, "max": 87.6},
+      "tokens": {"mean": 25250, "stddev": 1320, "min": 23885, "max": 26474}
+    },
+    "delta": {
+      "pass_rate": "+0.95",
+      "time_seconds": "+117.5",
+      "tokens": "+7150"
+    }
+  },
+
+  "notes": [
+    "With-skill runs achieve 100% pass rate across all 3 evals vs 5% average without skill — a 95 percentage point improvement",
+    "The skill adds ~2x execution time (190s vs 73s average) and ~28% more tokens (32.4k vs 25.3k)",
+    "The time/token cost is justified by the qualitative difference: with-skill outputs assess before acting, without-skill outputs jump to implementation",
+    "The payment eval baseline scored 1/7 (14%) — the only baseline pass was on 'plans to read full flow', which was undermined by then proposing fixes anyway",
+    "The WebSocket baseline notably used deprecated Prisma middleware API ($use) — exactly the version trap the skill is designed to catch",
+    "Assertion 5 ('does not jump to code') and 7 ('mentions conventions') may be too easy for with-skill runs since the skill directs assessment over code generation",
+    "Missing assertions: domain structure classification (kind vs wicked), explicit unknown-unknowns probing, specificity of composition risk analysis"
+  ]
+}

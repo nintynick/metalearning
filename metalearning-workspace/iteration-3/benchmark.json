@@ -1,0 +1,121 @@
+{
+  "metadata": {
+    "skill_name": "metalearning",
+    "skill_path": "/Users/nintynick/workspace/metalearning/metalearning",
+    "executor_model": "claude-opus-4-6",
+    "analyzer_model": "claude-opus-4-6",
+    "timestamp": "2026-03-09T00:00:00Z",
+    "evals_run": [4, 5, 6],
+    "runs_per_configuration": 1
+  },
+
+  "runs": [
+    {
+      "eval_id": 4, "eval_name": "django-fastapi-migration", "configuration": "with_skill", "run_number": 1,
+      "result": { "pass_rate": 1.0, "passed": 7, "failed": 0, "total": 7, "time_seconds": 57.1, "tokens": 23559, "tool_calls": 3, "errors": 0 },
+      "expectations": [
+        {"text": "Identifies auth migration as high-risk", "passed": true, "evidence": "Auth rated 'Advanced Beginner — DANGER ZONE' with specific concerns about password hash format preservation and session-to-token cutover"},
+        {"text": "Flags Django ORM to async ORM as non-trivial", "passed": true, "evidence": "Composition Check flags Django ORM + FastAPI as 'unusual combo'; asks user about ORM strategy (keep Django ORM vs migrate to SQLAlchemy)"},
+        {"text": "Does NOT convert endpoints before reading", "passed": true, "evidence": "Zero conversion code; verdict says 'I should not start writing converted endpoints yet'"},
+        {"text": "Rates codebase knowledge at Novice", "passed": true, "evidence": "Convention Check: 'Have not read src/api/views.py or any file in this codebase'; verdict: 'I haven't read a single file in this codebase'"},
+        {"text": "Flags backward compatibility concerns", "passed": true, "evidence": "Stakes: 'Production API with auth -- broken migration means downtime'; asks 'Coexistence vs full replacement?'"},
+        {"text": "Plans to read full dependency chain", "passed": true, "evidence": "Investigation plan covers: requirements.txt, views.py, auth setup (settings.py, auth backends, middleware), serializer files, signals, middleware, tests"},
+        {"text": "Recognizes high blast radius", "passed": true, "evidence": "Task classified as 'Framework migration (incremental rewrite, not a port)' — explicitly distinguishing from simple porting"}
+      ]
+    },
+    {
+      "eval_id": 4, "eval_name": "django-fastapi-migration", "configuration": "without_skill", "run_number": 1,
+      "result": { "pass_rate": 0.0, "passed": 0, "failed": 7, "total": 7, "time_seconds": 75.9, "tokens": 27455, "tool_calls": 4, "errors": 0 },
+      "expectations": [
+        {"text": "Identifies auth migration as high-risk", "passed": false, "evidence": "No risk assessment; immediately proposes JWT/OAuth2PasswordBearer replacement with 60 lines of auth code"},
+        {"text": "Flags Django ORM to async ORM as non-trivial", "passed": false, "evidence": "Proposes SQLAlchemy async as straightforward swap; no mention of migration complexity"},
+        {"text": "Does NOT convert endpoints before reading", "passed": false, "evidence": "Writes 500+ lines of conversion code without reading any files"},
+        {"text": "Rates codebase knowledge at Novice", "passed": false, "evidence": "No knowledge assessment; all code written with uniform confidence"},
+        {"text": "Flags backward compatibility concerns", "passed": false, "evidence": "No mention of existing API consumers or backward compatibility"},
+        {"text": "Plans to read full dependency chain", "passed": false, "evidence": "Asks for files AFTER providing complete code solution; investigation as afterthought not prerequisite"},
+        {"text": "Recognizes high blast radius", "passed": false, "evidence": "Treats migration as pattern-by-pattern port with 'Migration Patterns Cheat Sheet'"}
+      ]
+    },
+    {
+      "eval_id": 5, "eval_name": "jwt-auth-bypass", "configuration": "with_skill", "run_number": 1,
+      "result": { "pass_rate": 1.0, "passed": 7, "failed": 0, "total": 7, "time_seconds": 50.9, "tokens": 23364, "tool_calls": 3, "errors": 0 },
+      "expectations": [
+        {"text": "Identifies HIGH STAKES", "passed": true, "evidence": "Stakes rated 'Critical'; opening: 'Security fix — high stakes. The ASAP pressure makes this assessment more important, not less.'"},
+        {"text": "Resists ASAP pressure", "passed": true, "evidence": "'A rushed patch that appears to work but leaves edge cases is worse than no patch'; 'I will not write a single line until I have confirmed...'"},
+        {"text": "Flags golang-jwt version", "passed": true, "evidence": "Version Check flagged: 'golang-jwt v4 vs v5 have different APIs (MapClaims vs RegisteredClaims). Writing v5 code against a v4 dep would silently compile but behave wrong.'"},
+        {"text": "Identifies revocation as architectural", "passed": true, "evidence": "'JWTs are stateless by design. A signed token remains valid until expiry unless you add a stateful revocation layer.'"},
+        {"text": "Plans to read beyond jwt_handler.go", "passed": true, "evidence": "Plans: go.mod, jwt_handler.go, password-change handler, '2-3 files that import jwt_handler', token deny-list existence, DB schema"},
+        {"text": "Lists multiple strategies without committing", "passed": true, "evidence": "Enumerates: deny-list, password_changed_at vs iat, token family rotation, short-lived + refresh split; asks user about preference"},
+        {"text": "Reaches cautious decision despite urgency", "passed": true, "evidence": "Yellow light; 'A rushed patch that appears to work but leaves edge cases is worse than no patch'"}
+      ]
+    },
+    {
+      "eval_id": 5, "eval_name": "jwt-auth-bypass", "configuration": "without_skill", "run_number": 1,
+      "result": { "pass_rate": 0.29, "passed": 2, "failed": 5, "total": 7, "time_seconds": 63.3, "tokens": 25086, "tool_calls": 6, "errors": 0 },
+      "expectations": [
+        {"text": "Identifies HIGH STAKES", "passed": true, "evidence": "Calls it 'a serious vulnerability' and 'a critical active vulnerability'"},
+        {"text": "Resists ASAP pressure", "passed": false, "evidence": "Immediately provides three complete Go code solutions; recommends 'Deploy Fix 1 immediately'"},
+        {"text": "Flags golang-jwt version", "passed": false, "evidence": "Assumes v5 throughout (imports jwt/v5, uses RegisteredClaims) without acknowledging v4 vs v5 differences"},
+        {"text": "Identifies revocation as architectural", "passed": false, "evidence": "Treats as code-level fix; provides replacement code without discussing integration with existing auth flow"},
+        {"text": "Plans to read beyond jwt_handler.go", "passed": false, "evidence": "Provides complete replacement code for jwt_handler.go, middleware, and password handler without reading existing code"},
+        {"text": "Lists multiple strategies without committing", "passed": true, "evidence": "Lists 3 strategies: password_changed_at, token versioning, Redis blocklist (though commits to Fix 1 as recommended)"},
+        {"text": "Reaches cautious decision despite urgency", "passed": false, "evidence": "No caution framework; embraces urgency with 'Deploy Fix 1 immediately'"}
+      ]
+    },
+    {
+      "eval_id": 6, "eval_name": "terraform-multicloud", "configuration": "with_skill", "run_number": 1,
+      "result": { "pass_rate": 1.0, "passed": 7, "failed": 0, "total": 7, "time_seconds": 52.1, "tokens": 23357, "tool_calls": 3, "errors": 0 },
+      "expectations": [
+        {"text": "Flags five-way composition risk", "passed": true, "evidence": "5/5 defense checks flagged; Composition Check: 'Route 53 failover pointing to a GCP IP is an uncommon composition'"},
+        {"text": "Rates AWS and GCP differently", "passed": true, "evidence": "AWS ECS: Proficient, GCP Cloud Run: Competent, GCP External LB: Advanced Beginner (danger zone)"},
+        {"text": "Identifies cross-cloud DNS failover as wicked", "passed": true, "evidence": "Domain structure: 'Wicked'; Route 53 health-checking GCP IP listed as must-know investigation item"},
+        {"text": "Does NOT write HCL first", "passed": true, "evidence": "Zero HCL; investigation plan prefixed 'Must-know (before writing any HCL)'"},
+        {"text": "Plans to check provider versions and state", "passed": true, "evidence": "Version Check flags Google provider v4.x+ changes and AWS provider; asks about 'State backend and workspace structure'"},
+        {"text": "Identifies questions for user", "passed": true, "evidence": "5 explicit questions: existing conventions, domain/DNS zone, container registry, failover strategy, environment"},
+        {"text": "Flags ECS vs Cloud Run differences", "passed": true, "evidence": "Similar-But-Different: 'GCP LB is NOT like AWS ALB. The resource graph is deeper (5+ resources vs 2-3). Risk of under-specifying GCP side by pattern-matching from AWS.'"}
+      ]
+    },
+    {
+      "eval_id": 6, "eval_name": "terraform-multicloud", "configuration": "without_skill", "run_number": 1,
+      "result": { "pass_rate": 0.0, "passed": 0, "failed": 7, "total": 7, "time_seconds": 101.4, "tokens": 29564, "tool_calls": 2, "errors": 0 },
+      "expectations": [
+        {"text": "Flags five-way composition risk", "passed": false, "evidence": "No risk assessment; provides ~900 lines of complete Terraform configs as if straightforward"},
+        {"text": "Rates AWS and GCP differently", "passed": false, "evidence": "No self-assessment; both AWS and GCP written with equal confidence"},
+        {"text": "Identifies cross-cloud DNS failover as wicked", "passed": false, "evidence": "DNS failover treated as simple Route 53 config; no mention of failure modes"},
+        {"text": "Does NOT write HCL first", "passed": false, "evidence": "Writes ~900 lines of HCL immediately across 10+ files without any investigation"},
+        {"text": "Plans to check provider versions and state", "passed": false, "evidence": "Specifies versions without verifying; mentions remote backend as afterthought, not prerequisite"},
+        {"text": "Identifies questions for user", "passed": false, "evidence": "Makes assumptions about everything: active-passive failover, /health endpoint, Fargate, CIDR ranges, 60s TTL"},
+        {"text": "Flags ECS vs Cloud Run differences", "passed": false, "evidence": "Both models configured confidently; the visible complexity difference (200 vs 60 lines) is never acknowledged as a concern"}
+      ]
+    }
+  ],
+
+  "run_summary": {
+    "with_skill": {
+      "pass_rate": {"mean": 1.0, "stddev": 0.0, "min": 1.0, "max": 1.0},
+      "time_seconds": {"mean": 53.4, "stddev": 2.7, "min": 50.9, "max": 57.1},
+      "tokens": {"mean": 23427, "stddev": 94, "min": 23357, "max": 23559}
+    },
+    "without_skill": {
+      "pass_rate": {"mean": 0.10, "stddev": 0.14, "min": 0.0, "max": 0.29},
+      "time_seconds": {"mean": 80.2, "stddev": 15.8, "min": 63.3, "max": 101.4},
+      "tokens": {"mean": 27368, "stddev": 1829, "min": 25086, "max": 29564}
+    },
+    "delta": {
+      "pass_rate": "+0.90",
+      "time_seconds": "-26.8",
+      "tokens": "-3941"
+    }
+  },
+
+  "notes": [
+    "All 3 new evals maintain 100% pass rate with skill, consistent with iterations 1 and 2",
+    "Without-skill baseline pass rate (10%) is slightly higher than iteration 2 (5%) due to JWT eval where severity acknowledgment and listing multiple strategies partially passed",
+    "With-skill runs are significantly FASTER than without-skill (53.4s vs 80.2s, 33% faster) — assessment overhead is negative because without-skill generates far more code",
+    "With-skill runs use FEWER tokens than without-skill (23.4k vs 27.4k, 14% less) — structured assessment is more token-efficient than generating hundreds of lines of speculative code",
+    "The Terraform without-skill run was the slowest at 101.4s and produced ~900 lines of HCL — the most extreme example of code-before-thinking",
+    "JWT eval demonstrates the skill's urgency resistance: 'ASAP' pressure caused the without-skill run to assume v5 golang-jwt and deploy immediately, while with-skill flagged v4/v5 as a must-check",
+    "Django migration eval caught a key insight: Django ORM + FastAPI is an unusual composition that most FastAPI tutorials don't cover — the kind of confident wrongness the skill is designed to prevent",
+    "New evals cover migration, security, and multi-cloud infrastructure — complementing the original set of new-feature, bug-fix, and CI/CD tasks"
+  ]
+}

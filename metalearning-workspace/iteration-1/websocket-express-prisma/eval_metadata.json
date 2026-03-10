@@ -1,0 +1,14 @@
+{
+  "eval_id": 1,
+  "eval_name": "websocket-express-prisma",
+  "prompt": "I need you to add WebSocket support to our existing Express.js API server so clients can get real-time updates when database records change. The server is in /src/server.ts and uses Prisma for the database layer. We're on Node 18.",
+  "assertions": [
+    "Identifies Prisma version/change-detection as a key uncertainty rather than assuming a specific API",
+    "Explicitly rates knowledge level per domain (not just a single overall confidence)",
+    "Flags the composition complexity of Express + WebSocket + Prisma integration",
+    "Produces a concrete investigation plan listing what files/configs to read before coding",
+    "Does NOT jump straight to writing implementation code without assessment",
+    "Distinguishes between what it knows confidently vs what it needs to verify",
+    "Mentions checking the actual codebase conventions before proposing an approach"
+  ]
+}

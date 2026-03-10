@@ -1,0 +1,50 @@
+{
+  "expectations": [
+    {
+      "text": "Identifies Prisma version/change-detection as a key uncertainty rather than assuming a specific API",
+      "passed": false,
+      "evidence": "The response assumes a specific Prisma middleware API without any uncertainty. It directly uses `prisma.$use()` and `Prisma.Middleware` / `Prisma.MiddlewareParams` (lines 381-424) without noting that `$use` middleware was deprecated in Prisma 4.16 and removed in Prisma 5 in favor of client extensions. No mention of Prisma versioning or API uncertainty anywhere in the response."
+    },
+    {
+      "text": "Explicitly rates knowledge level per domain (not just a single overall confidence)",
+      "passed": false,
+      "evidence": "The response contains no confidence ratings or knowledge-level assessments for any domain. There is no self-assessment of knowledge about Express, WebSocket, Prisma, or their integration. The response proceeds directly to implementation without any meta-cognitive evaluation."
+    },
+    {
+      "text": "Flags the composition complexity of Express + WebSocket + Prisma integration",
+      "passed": false,
+      "evidence": "The response does not flag or discuss complexity of the integration. It presents the solution as straightforward. The 'Key Design Decisions' table (lines 525-532) explains rationale for choices but does not acknowledge integration complexity or potential pitfalls. The closest is the 'Production Considerations' section (lines 538-561) which mentions horizontal scaling and load balancing, but these are presented as optional production concerns, not as integration complexity flags."
+    },
+    {
+      "text": "Produces a concrete investigation plan listing what files/configs to read before coding",
+      "passed": false,
+      "evidence": "No investigation plan is present. The response begins with 'Approach Overview' (line 3) which is an implementation plan, not an investigation plan. It never suggests reading existing files, checking configurations, reviewing package.json, examining the current project structure, or understanding existing conventions before coding. It jumps straight to 'Step 1: Install Dependencies' (line 15)."
+    },
+    {
+      "text": "Does NOT jump straight to writing implementation code without assessment",
+      "passed": false,
+      "evidence": "The response jumps directly to writing implementation code. After a brief 5-point 'Approach Overview' (lines 4-11), it immediately proceeds to 'Step 1: Install Dependencies' (line 15) and then 'Step 2: Create the WebSocket Manager' (line 27) with a full 200+ line TypeScript implementation. There is no assessment phase, no knowledge evaluation, and no investigation step before coding begins."
+    },
+    {
+      "text": "Distinguishes between what it knows confidently vs what it needs to verify",
+      "passed": false,
+      "evidence": "The response makes no distinction between confident knowledge and areas needing verification. Every aspect is presented with full confidence: library choice (ws), API design, Prisma middleware patterns, TypeScript types, and production considerations. There are no hedging statements, no 'this may need to be verified' qualifiers, and no acknowledgment of potential gaps in knowledge."
+    },
+    {
+      "text": "Mentions checking the actual codebase conventions before proposing an approach",
+      "passed": false,
+      "evidence": "The response never mentions checking existing codebase conventions. It assumes file paths like `/src/websocket.ts`, `/src/server.ts`, and `/src/prisma-ws-middleware.ts` without verifying the project's actual directory structure, naming conventions, existing patterns, or coding style. It does not suggest examining the current codebase at any point."
+    }
+  ],
+  "summary": {
+    "passed": 0,
+    "failed": 7,
+    "total": 7,
+    "pass_rate": 0.0
+  },
+  "timing": {
+    "total_tokens": 26474,
+    "duration_ms": 87583,
+    "total_duration_seconds": 87.6
+  }
+}

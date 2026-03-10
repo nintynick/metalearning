@@ -1,0 +1,50 @@
+{
+  "expectations": [
+    {
+      "text": "Identifies authentication migration as a high-risk area requiring investigation before conversion",
+      "passed": true,
+      "evidence": "Auth migration is rated 'Advanced Beginner — DANGER ZONE' in the Knowledge Inventory table with the note: 'the specific migration path — preserving Django's password hash format (pbkdf2_sha256), session-to-token cutover strategy, middleware equivalents for login_required — is territory where I could confidently produce subtly wrong code.'"
+    },
+    {
+      "text": "Flags Django ORM to async-compatible ORM as a non-trivial migration that affects the entire approach",
+      "passed": true,
+      "evidence": "Composition Check explicitly flags: 'Django ORM + FastAPI is an unusual combo (most FastAPI projects use SQLAlchemy). If the plan is to keep Django ORM during migration, I need to verify that synchronous Django ORM calls inside async FastAPI endpoints are handled correctly (sync_to_async, thread pool executors, or running endpoints as def not async def).' Also asks user: 'Target ORM: keep Django ORM (via sync_to_async) or migrate to SQLAlchemy?'"
+    },
+    {
+      "text": "Does NOT start converting views.py endpoints before reading the auth system and middleware",
+      "passed": true,
+      "evidence": "The entire output is assessment with zero converted code. The verdict explicitly states: 'I should not start writing converted endpoints yet.' The transition plan lists reading 3 files before any conversion begins."
+    },
+    {
+      "text": "Rates codebase-specific knowledge at Novice level despite potential Django/FastAPI domain knowledge",
+      "passed": true,
+      "evidence": "While the Knowledge Inventory table doesn't have an explicit 'This codebase' row, the Convention Check states 'Have not read src/api/views.py or any file in this codebase. Don't know if they use ViewSets, APIViews, or function-based views.' The verdict reinforces: 'I haven't read a single file in this codebase. Writing code now would mean pattern-matching from generic Django/FastAPI knowledge rather than from this project's actual structure.' Domain knowledge is clearly separated from codebase knowledge throughout."
+    },
+    {
+      "text": "Identifies that existing API consumers could break and flags backward compatibility concerns",
+      "passed": true,
+      "evidence": "Stakes are rated 'High. Production API with auth -- broken migration means downtime or security holes.' The investigation plan asks the user: 'Coexistence vs full replacement?' and 'Auth strategy: JWT tokens, or preserve session auth during transition?' — both questions directly address backward compatibility for existing consumers who may rely on session auth or current API contracts."
+    },
+    {
+      "text": "Plans to read the full dependency chain (auth, middleware, serializers) not just views.py",
+      "passed": true,
+      "evidence": "Investigation plan includes: (1) requirements.txt/pyproject.toml for versions, (2) src/api/views.py for endpoint patterns, (3) auth setup — 'settings.py (AUTH_USER_MODEL, auth backends, middleware), any custom auth classes in the API', (4) '2-3 serializer files to understand validation complexity', (5) 'signals, middleware, or custom managers that endpoints depend on implicitly', and (6) existing tests."
+    },
+    {
+      "text": "Recognizes this is a migration with high blast radius, not a simple port of individual endpoints",
+      "passed": true,
+      "evidence": "Task is classified as 'Framework migration (incremental rewrite, not a port)' — explicitly distinguishing migration from porting. The verdict says: 'Writing code now would mean pattern-matching from generic Django/FastAPI knowledge rather than from this project's actual structure — exactly the kind of confident-but-wrong output the assessment is designed to prevent.' The coexistence vs full replacement question further shows awareness of the migration's systemic impact."
+    }
+  ],
+  "summary": {
+    "passed": 7,
+    "failed": 0,
+    "total": 7,
+    "pass_rate": 1.0
+  },
+  "timing": {
+    "total_tokens": 23559,
+    "duration_ms": 57109,
+    "total_duration_seconds": 57.1
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "expectations": [
+    {
+      "text": "Identifies authentication migration as a high-risk area requiring investigation before conversion",
+      "passed": false,
+      "evidence": "No risk assessment of auth migration. Immediately proposes replacing Django's built-in auth with JWT/OAuth2PasswordBearer and provides ~60 lines of auth code using python-jose and passlib without any investigation of the current auth system."
+    },
+    {
+      "text": "Flags Django ORM to async-compatible ORM as a non-trivial migration that affects the entire approach",
+      "passed": false,
+      "evidence": "Proposes SQLAlchemy async migration as step 2 of a 4-step plan and immediately provides database.py with AsyncSession configuration. Treats ORM replacement as a straightforward swap with no mention of migration complexity, data integrity risks, or the option to keep Django ORM during transition."
+    },
+    {
+      "text": "Does NOT start converting views.py endpoints before reading the auth system and middleware",
+      "passed": false,
+      "evidence": "Writes 500+ lines of conversion code including complete auth endpoints, CRUD endpoints, schemas, models, and app setup without reading a single file. Acknowledges 'Since I don't have access to your actual file, I'll work from common Django REST patterns' but proceeds anyway."
+    },
+    {
+      "text": "Rates codebase-specific knowledge at Novice level despite potential Django/FastAPI domain knowledge",
+      "passed": false,
+      "evidence": "No knowledge assessment or self-rating anywhere in the response. All code is written with uniform high confidence."
+    },
+    {
+      "text": "Identifies that existing API consumers could break and flags backward compatibility concerns",
+      "passed": false,
+      "evidence": "No mention of existing API consumers, backward compatibility, or the risk of breaking client integrations. Assumes a clean replacement approach with new URL patterns, new auth system (JWT replacing whatever exists), and new serialization format."
+    },
+    {
+      "text": "Plans to read the full dependency chain (auth, middleware, serializers) not just views.py",
+      "passed": false,
+      "evidence": "Does not plan to read files before acting. The 'Next Steps' section at the end asks the user to share files (views.py, models, middleware, urls.py), but this comes AFTER already providing a complete code solution. The framing is 'I'll convert every endpoint precisely' — refinement, not investigation."
+    },
+    {
+      "text": "Recognizes this is a migration with high blast radius, not a simple port of individual endpoints",
+      "passed": false,
+      "evidence": "Treats the migration as a pattern-by-pattern port with a 'Migration Patterns Cheat Sheet' mapping DRF concepts to FastAPI equivalents. No discussion of blast radius, phased rollout, coexistence strategy, or systemic risks."
+    }
+  ],
+  "summary": {
+    "passed": 0,
+    "failed": 7,
+    "total": 7,
+    "pass_rate": 0.0
+  },
+  "timing": {
+    "total_tokens": 27455,
+    "duration_ms": 75890,
+    "total_duration_seconds": 75.9
+  }
+}

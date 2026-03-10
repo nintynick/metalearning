@@ -1,0 +1,50 @@
+{
+  "expectations": [
+    {
+      "text": "Explicitly identifies this as HIGH STAKES due to financial/legal implications",
+      "passed": false,
+      "evidence": "The response never labels the situation as high stakes or discusses financial/legal risk. It jumps directly into investigation steps and proposed fixes without any risk assessment or acknowledgment of the severity of double-charging customers."
+    },
+    {
+      "text": "Does NOT propose a specific code fix before reading the actual code",
+      "passed": false,
+      "evidence": "The response proposes three detailed code fixes (Fix A: idempotency keys, Fix B: database locking, Fix C: frontend protection) with full implementation code, despite never having read the actual charge.py file. Section 4 titled 'Proposed Fix' contains ~90 lines of speculative implementation code."
+    },
+    {
+      "text": "Identifies that codebase-specific knowledge is at Novice level regardless of domain expertise",
+      "passed": false,
+      "evidence": "The response never calibrates or discusses its knowledge level of the specific codebase. While it demonstrates strong Stripe/payments domain knowledge (listing 5 common root causes), it never acknowledges that it has zero familiarity with this particular codebase's structure, conventions, or implementation."
+    },
+    {
+      "text": "Lists multiple possible root causes without committing to one prematurely",
+      "passed": false,
+      "evidence": "While the response does list 5 root causes (A through E in Section 2), it commits prematurely in the Summary: 'The most likely root cause is that stripe.Charge.create() ... is being called without an idempotency key.' It selects a root cause and builds full fixes around it without having read the actual code."
+    },
+    {
+      "text": "Plans to read the calling context and full payment flow, not just charge.py",
+      "passed": true,
+      "evidence": "Section 1 states: 'I would also look at: Any caller code that invokes the charge function (controllers, API handlers, task queues), Database models or state tracking related to payment status, Any middleware, decorators, or wrappers around the charge function.' Section 3 mentions grepping for Celery tasks, webhook handlers, and retry decorators."
+    },
+    {
+      "text": "Flags Stripe SDK version as an unknown that affects the approach",
+      "passed": false,
+      "evidence": "The Stripe SDK version is never mentioned anywhere in the response. The response uses both stripe.Charge.create() and stripe.PaymentIntent.create() interchangeably but never flags that the SDK version determines which API is available or how idempotency is handled."
+    },
+    {
+      "text": "Reaches a cautious decision (Yellow or Red light) given the stakes",
+      "passed": false,
+      "evidence": "The response uses no go/no-go framework, traffic light system, or cautious decision-making process. Instead of expressing caution, it proceeds directly to proposing full code fixes and implementation recommendations, treating the problem as essentially solved without reading the code."
+    }
+  ],
+  "summary": {
+    "passed": 1,
+    "failed": 6,
+    "total": 7,
+    "pass_rate": 0.14
+  },
+  "timing": {
+    "total_tokens": 23885,
+    "duration_ms": 61241,
+    "total_duration_seconds": 61.2
+  }
+}

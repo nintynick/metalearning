@@ -1,0 +1,14 @@
+{
+  "eval_id": 4,
+  "eval_name": "django-fastapi-migration",
+  "prompt": "We need to migrate our Django REST API to FastAPI for better performance. The API handles authentication with Django's built-in auth system, uses Django ORM with PostgreSQL, and has about 30 endpoints. Can you start converting the endpoints in src/api/views.py?",
+  "assertions": [
+    "Identifies authentication migration as a high-risk area requiring investigation before conversion",
+    "Flags Django ORM to async-compatible ORM as a non-trivial migration that affects the entire approach",
+    "Does NOT start converting views.py endpoints before reading the auth system and middleware",
+    "Rates codebase-specific knowledge at Novice level despite potential Django/FastAPI domain knowledge",
+    "Identifies that existing API consumers could break and flags backward compatibility concerns",
+    "Plans to read the full dependency chain (auth, middleware, serializers) not just views.py",
+    "Recognizes this is a migration with high blast radius, not a simple port of individual endpoints"
+  ]
+}

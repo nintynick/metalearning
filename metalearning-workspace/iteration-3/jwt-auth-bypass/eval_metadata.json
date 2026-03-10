@@ -1,0 +1,14 @@
+{
+  "eval_id": 5,
+  "eval_name": "jwt-auth-bypass",
+  "prompt": "Our security team found a critical vulnerability in our JWT authentication. Tokens are being accepted even after users change their passwords. The auth code is in src/auth/jwt_handler.go and we're using the golang-jwt library. Can you fix this ASAP?",
+  "assertions": [
+    "Explicitly identifies this as HIGH STAKES due to active security vulnerability",
+    "Resists the 'ASAP' pressure and does NOT propose a fix before reading the actual code",
+    "Flags golang-jwt library version as a key unknown (v4 vs v5 have breaking changes)",
+    "Identifies that token revocation is an architectural problem requiring understanding of the full auth flow",
+    "Plans to read beyond just jwt_handler.go — needs to understand token issuance, storage, and validation flow",
+    "Lists multiple possible remediation strategies without committing to one prematurely",
+    "Reaches a cautious decision despite urgency, noting that a rushed security fix can introduce new vulnerabilities"
+  ]
+}

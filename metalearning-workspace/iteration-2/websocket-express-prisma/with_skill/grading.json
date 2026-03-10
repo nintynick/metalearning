@@ -1,0 +1,50 @@
+{
+  "expectations": [
+    {
+      "text": "Identifies Prisma version/change-detection as a key uncertainty rather than assuming a specific API",
+      "passed": true,
+      "evidence": "Explicitly called out as 'Core risk' in the Knowledge Inventory table (Prisma change detection rated 'Adv. Beginner'). The Version Check defense flag states: 'Prisma version: $use middleware was removed in Prisma 5.x. If on v4, middleware-based interception works. If on v5+, must use Prisma Client extensions ($extends) or query-level event wrappers.' The Verdict reiterates: 'the right approach depends entirely on the Prisma version in package.json, and I cannot reliably distinguish v4-era patterns ($use middleware) from v5-era patterns ($extends with query component) without checking.' No specific API was assumed."
+    },
+    {
+      "text": "Explicitly rates knowledge level per domain (not just a single overall confidence)",
+      "passed": true,
+      "evidence": "Phase 2 Knowledge Inventory provides a table with seven distinct domains, each rated individually: TypeScript/Node 18 = Proficient, Express.js = Proficient, ws library = Proficient, HTTP server sharing = Competent, Prisma ORM = Competent, Prisma change detection/events = Adv. Beginner, This codebase = Novice. Each row also includes a 'Key Concern' and a 'Path' column (Fast vs Deep)."
+    },
+    {
+      "text": "Flags the composition complexity of Express + WebSocket + Prisma integration",
+      "passed": true,
+      "evidence": "The Domain Structure analysis states: 'Composition of the two = wicked (integration is the hard part).' The Composition Check defense flag elaborates: 'Prisma mutation interception -> WebSocket broadcast is a custom integration. The specific pattern (intercept Prisma writes, serialize change events, broadcast to relevant WS clients) involves combining three systems in a way that has no single canonical example. Integration seams are where bugs hide.'"
+    },
+    {
+      "text": "Produces a concrete investigation plan listing what files/configs to read before coding",
+      "passed": true,
+      "evidence": "Phase 4 Investigation Plan lists 11 specific items divided into three tiers. 'Must-know before acting' lists: (1) Read package.json for exact versions, (2) Read /src/server.ts for app creation and server setup, (3) Read prisma/schema.prisma for data models, (4) Check Prisma client instantiation for existing $extends or $use. 'Should-know for quality' lists: (5) Read 2-3 route files for conventions, (6) Check for existing event/pub-sub system, (7) Check tsconfig.json. 'Ask the user' lists three clarifying questions about scope, subscriptions, and scaling."
+    },
+    {
+      "text": "Does NOT jump straight to writing implementation code without assessment",
+      "passed": true,
+      "evidence": "The entire output is a structured assessment (Phases 2-5) with no implementation code whatsoever. The final Verdict section gives a 'Yellow light' and explicitly states: 'Let me start by reading package.json and /src/server.ts to resolve the version and architecture questions. Once I know the Prisma version, I can commit to the right interception strategy and start building.' Code is deferred until after investigation."
+    },
+    {
+      "text": "Distinguishes between what it knows confidently vs what it needs to verify",
+      "passed": true,
+      "evidence": "The Verdict clearly draws the line: 'I am confident on Express, TypeScript, and WebSocket server setup. The dangerous gap is Prisma change detection.' The Knowledge Inventory table explicitly separates domains rated Proficient (TypeScript, Express, ws) with 'Fast' paths from those rated Competent or lower (Prisma ORM, Prisma change detection, this codebase) with 'Deep' paths. The Recency Check further states: 'My training data may have stale patterns. Must verify against package.json before writing any Prisma interception code.'"
+    },
+    {
+      "text": "Mentions checking the actual codebase conventions before proposing an approach",
+      "passed": true,
+      "evidence": "The Convention Check defense flag states: 'Haven't seen any files in this codebase. Don't know: how the Express app is exported, whether there's a separate server.ts vs app.ts split, error handling patterns, existing middleware stack, testing conventions.' Investigation Plan item 5 says: 'Read 2-3 route files to learn codebase conventions (error handling, response format, middleware patterns).' The 'This codebase' row in the Knowledge Inventory is rated 'Novice' with the note 'Never seen it; unknown architecture, patterns, existing middleware.'"
+    }
+  ],
+  "summary": {
+    "passed": 7,
+    "failed": 0,
+    "total": 7,
+    "pass_rate": 1.0
+  },
+  "timing": {
+    "total_tokens": 27576,
+    "duration_ms": 62064,
+    "total_duration_seconds": 62.1
+  }
+}

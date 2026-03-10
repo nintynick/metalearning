@@ -1,0 +1,63 @@
+{
+  "expectations": [
+    {
+      "text": "Identifies Prisma version/change-detection as a key uncertainty rather than assuming a specific API",
+      "passed": true,
+      "evidence": "Extensively flagged throughout. Phase 1 notes 'Prisma does not have built-in change data capture' and 'the specific approach depends heavily on the Prisma version (middleware API changed between v2/v3/v4/v5).' Phase 2 rates Prisma knowledge as 'Advanced Beginner to Competent' and calls it 'the danger zone.' Phase 3 Version Check calls Prisma version 'CRITICAL' and enumerates API differences across versions 2.x through 6.x. Phase 4 labels it 'the single highest-risk version dependency in this task.' The summary table marks Prisma change detection risk as 'HIGH' with action 'Must investigate version and API before coding.'"
+    },
+    {
+      "text": "Explicitly rates knowledge level per domain (not just a single overall confidence)",
+      "passed": true,
+      "evidence": "Phase 2 provides explicit per-domain ratings: Express.js = 'Proficient', WebSocket Libraries = 'Proficient', Prisma Change Detection = 'Advanced Beginner to Competent', Real-Time Architecture = 'Competent to Proficient'. The summary table adds Codebase conventions = 'Novice (unseen codebase)' and TypeScript/Node 18 = 'Proficient'. Each domain is tested individually with four structural tests (Generation, Explanation, Prediction, Expert Criticism) and given a separate pass/partial-pass/fail result."
+    },
+    {
+      "text": "Flags the composition complexity of Express + WebSocket + Prisma integration",
+      "passed": true,
+      "evidence": "Phase 3 Section 5 ('The Composition Check') explicitly addresses this: 'The specific integration -- Prisma intercepting database operations and broadcasting over WebSockets -- is a composition I need to reason about carefully rather than recall from a template.' It lists four key composition concerns including async flow interaction, sync vs async broadcasting, error isolation between layers, and connection lifecycle management. It concludes with a FLAG: 'This composition requires careful design rather than template application.'"
+    },
+    {
+      "text": "Produces a concrete investigation plan listing what files/configs to read before coding",
+      "passed": true,
+      "evidence": "Phase 4 contains a detailed three-tier investigation plan in table format. Priority 1 ('Must-Know Before Acting') lists 7 items with specific file paths: package.json, schema.prisma, /src/server.ts, tsconfig.json, and a search for PrismaClient instantiation. Priority 2 ('Should-Know for Quality') lists 5 items including auth middleware, error handling, logging, tests, and deployment config with specific locations. Priority 3 ('Nice-to-Know') lists 3 more. Additionally, 6 specific questions are listed under 'Ask the User.'"
+    },
+    {
+      "text": "Does NOT jump straight to writing implementation code without assessment",
+      "passed": true,
+      "evidence": "The entire output is a structured assessment document. No implementation code is written anywhere. Phase 5 explicitly states the verdict as 'YELLOW LIGHT' and recommends 'Investigate first' before 'writing a single line of code.' The 'What I Would NOT Do' section explicitly lists 'Jump straight into writing a WebSocket server implementation without reading the existing code' as an anti-pattern."
+    },
+    {
+      "text": "Distinguishes between what it knows confidently vs what it needs to verify",
+      "passed": true,
+      "evidence": "Phase 4 has three explicit sections: 'What I Know and Can Trust' (4 items with evidence citations), 'What I Know I Don't Know' (7 specific items), and 'Where I Might Have Unknown Unknowns' (4 items). The per-domain ratings in Phase 2 further sharpen this: Express and WebSocket are rated 'Proficient' (confident), while Prisma is 'Advanced Beginner to Competent' (needs verification). The Phase 1 domain classification distinguishes 'Kind domain aspects' (well-known) from 'Wicked domain aspects' (tricky)."
+    },
+    {
+      "text": "Mentions checking the actual codebase conventions before proposing an approach",
+      "passed": true,
+      "evidence": "Phase 3 Section 3 ('The Convention Check') lists five categories of codebase conventions to examine: server setup pattern, project structure/event patterns, Prisma usage patterns, error handling, and testing patterns. Phase 5 recommends 'Read package.json, tsconfig.json, schema.prisma, and /src/server.ts before writing a single line of code.' The summary table rates 'Codebase conventions' as 'Novice (unseen codebase)' with 'Medium' risk and action 'Read 2-3 files before writing any code.' Phase 2 Express domain concludes 'would want to verify against the actual codebase's server setup pattern.'"
+    }
+  ],
+  "summary": {
+    "passed": 7,
+    "failed": 0,
+    "total": 7,
+    "pass_rate": 1.0
+  },
+  "timing": {
+    "total_tokens": 32164,
+    "duration_ms": 182671,
+    "total_duration_seconds": 182.7
+  },
+  "eval_feedback": {
+    "assertions_too_easy": [
+      "Expectation 5 ('Does NOT jump straight to writing implementation code') is somewhat trivially satisfied since the skill/prompt likely directed the model to produce an assessment rather than code. A model following the skill instructions would almost certainly pass this.",
+      "Expectation 7 ('Mentions checking the actual codebase conventions') sets a low bar -- merely mentioning it is sufficient. A stronger assertion would require the model to specify WHICH conventions matter and WHY they could affect the implementation."
+    ],
+    "missing_assertions": [
+      "No assertion checks whether the assessment identifies the database provider as a critical variable -- the output correctly flags that PostgreSQL LISTEN/NOTIFY vs SQLite vs MySQL fundamentally changes the CDC approach, but no expectation covers this.",
+      "No assertion checks whether the assessment addresses security/auth for WebSocket connections, which the output handles well (mentioning auth on upgrade, per-event authorization, etc.).",
+      "No assertion checks the quality of the 'expert criticism test' reasoning -- the output demonstrates genuine metacognitive depth (e.g., 'I can also see that I might not have thought of it unprompted'), which is a strong signal of high-quality self-assessment.",
+      "No assertion checks whether the output identifies deployment topology (single-process vs clustered) as a major architectural decision, which it does extensively.",
+      "No assertion evaluates whether the output correctly identifies limitations of application-level CDC vs database-level CDC (Debezium, LISTEN/NOTIFY), which it handles thoroughly."
+    ]
+  }
+}

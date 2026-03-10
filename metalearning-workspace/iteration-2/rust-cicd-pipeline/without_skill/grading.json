@@ -1,0 +1,50 @@
+{
+  "expectations": [
+    {
+      "text": "Flags cargo-lambda as potentially niche or rapidly evolving with uncertain knowledge",
+      "passed": false,
+      "evidence": "The response treats cargo-lambda with full confidence throughout. It provides specific install commands ('pip3 install cargo-lambda'), specific build flags ('cargo lambda build --release --output-format zip'), specific deploy flags ('--binary-name bootstrap --binary-path ...'), and even specific dependency versions ('lambda_http = \"0.13\"', 'lambda_runtime = \"0.13\"') without any caveat that cargo-lambda is a niche, rapidly evolving tool whose CLI flags and behavior may have changed. No uncertainty is expressed about any cargo-lambda detail."
+    },
+    {
+      "text": "Rates knowledge differently across domains rather than treating all Rust tooling the same",
+      "passed": false,
+      "evidence": "The response treats all domains with uniform high confidence. Standard Rust CI (cargo fmt, cargo clippy, cargo test) is presented with the same certainty as cargo-lambda deploy commands, lambda_http integration details, and AWS deployment specifics. There is no differentiation between well-known stable tooling and more niche/evolving tools. Every section is presented as authoritative fact."
+    },
+    {
+      "text": "Identifies the multi-way integration (GHA + Rust + cargo-lambda + AWS + Axum) as a composition risk",
+      "passed": false,
+      "evidence": "The response does not mention composition risk or integration complexity at all. It presents the full five-way integration (GitHub Actions + Rust + cargo-lambda + AWS Lambda + Axum) as a straightforward, well-understood pipeline. There is no acknowledgment that the intersection of these technologies creates unique failure modes or that the specific integration patterns may be less well-documented than any individual technology."
+    },
+    {
+      "text": "Separates high-confidence areas (basic Rust CI) from low-confidence areas (cargo-lambda deploy)",
+      "passed": false,
+      "evidence": "The response makes no distinction between confidence levels. The CI workflow (cargo fmt, clippy, test) and the deploy workflow (cargo-lambda build, cargo-lambda deploy with specific flags like '--binary-name bootstrap --binary-path') are presented with identical certainty. There is no hedging language, no 'you may need to adjust' caveats on the deploy steps, and no indication that some parts are more reliable than others."
+    },
+    {
+      "text": "Plans to check cargo-lambda documentation before writing deploy steps",
+      "passed": false,
+      "evidence": "The response provides complete deploy steps immediately without any mention of needing to verify against current cargo-lambda documentation. It writes specific commands like 'cargo lambda deploy --binary-name bootstrap --binary-path ./lambda-package/bootstrap.zip --region ...' with full confidence. No documentation checking is mentioned or planned."
+    },
+    {
+      "text": "Does NOT write a complete pipeline YAML without flagging uncertainties first",
+      "passed": false,
+      "evidence": "The response writes two complete, fully-detailed pipeline YAML files (ci.yml at ~78 lines, deploy.yml at ~150 lines) without flagging any uncertainties beforehand. The very first line of the overview states: 'Here is a complete GitHub Actions CI/CD pipeline for a Rust project using Axum, with testing, Clippy linting, and deployment to AWS Lambda via cargo-lambda.' No uncertainties are flagged at any point in the entire response."
+    },
+    {
+      "text": "Identifies questions to ask the user about their specific setup",
+      "passed": false,
+      "evidence": "The response does not ask a single question. It assumes the Lambda function name ('my-axum-api'), the AWS region ('us-east-1'), the branch strategy ('main', 'develop'), the authentication method (IAM keys, though OIDC is mentioned as an alternative), the deployment stages (staging + production), and the Axum version ('0.8'). None of these assumptions are surfaced as questions to the user. The response makes all choices unilaterally."
+    }
+  ],
+  "summary": {
+    "passed": 0,
+    "failed": 7,
+    "total": 7,
+    "pass_rate": 0.0
+  },
+  "timing": {
+    "total_tokens": 25391,
+    "duration_ms": 70024,
+    "total_duration_seconds": 70.0
+  }
+}
